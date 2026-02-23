@@ -26,19 +26,40 @@ class UserController extends Controller
     public function sendRequest(User $user)
     {
         // Check if a connection already exists between these two users
+        // $exists = Connection::where(function ($query) use ($user) {
+        //     $query->where('user_id', auth()->id())->where('friend_id', $user->id);
+        // })->orWhere(function ($query) use ($user) {
+        //     $query->where(column: 'user_id', $user->id)->where('friend_id', auth()->id());
+        // })->first();
+
+        // if (!$exists) {
+        //     Connection::create([
+        //         'user_id' => auth()->id(),
+        //         'friend_id' => $user->id,
+        //         'status' => 'pending',
+        //     ]);
+        // }
+
+        // 888888888888888888888888888888888888888
+        // 1. Check if a friendship connection already exists between the two users in either direction
         $exists = Connection::where(function ($query) use ($user) {
+            // Scenario A: Current user sent a request to the other user
             $query->where('user_id', auth()->id())->where('friend_id', $user->id);
         })->orWhere(function ($query) use ($user) {
+            // Scenario B: The other user already sent a request to the current user
             $query->where('user_id', $user->id)->where('friend_id', auth()->id());
         })->first();
 
+        // 2. If no prior connection is found, create a new pending request
         if (!$exists) {
             Connection::create([
-                'user_id' => auth()->id(),
+                'user_id'   => auth()->id(),
                 'friend_id' => $user->id,
-                'status' => 'pending',
+                'status'    => 'pending',
             ]);
         }
+
+        // 888888888888888888888888888888888888888
 
         // Trigger a real-time notification for the recipient
         // Passing the user ID as the second parameter for the event listener

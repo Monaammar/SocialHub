@@ -11,7 +11,7 @@ class CommentController extends Controller
 {
     public function store(Request $request, Post $post)
     {
-        $post = Post::findOrFail($postId);
+        // $post = Post::findOrFail($postId);
         $request->validate(['body' => 'required']);
 
         $post->comments()->create([

@@ -36,7 +36,7 @@ class PostController extends Controller
         // Using '0' as the recipient ID to indicate a broadcast or general notification
         event(new \App\Events\NotificationEvent(
             auth()->user()->name . " just shared a new post!", // Notification message
-            0 // Target user ID (0 for global/public notification)
+            receiverId: 0 // Target user ID (0 for global/public notification)
         ));
 
         return back()->with('success', 'Post shared successfully!');

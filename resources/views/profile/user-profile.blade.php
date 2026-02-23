@@ -10,9 +10,9 @@
 
             <div class="bg-white shadow-xl rounded-lg profile-header-card mb-8 border border-gray-100 overflow-hidden">
                 <div class="p-8 flex flex-col items-center">
-                    <img class="h-15 w-15 rounded-full object-cover border-2 border-white shadow-md mb-4"
-                        src="{{ $user->profile_photo_url }}" alt="{{ $user->name }}">
-
+                    <img src="{{ $user->profile_photo_url }}"
+                        alt="{{ $user->name }}"
+                        class="h-16 w-16 rounded-full object-cover border-2 border-white shadow-md mb-4 mx-auto">
                     <h1 class="text-2xl font-black text-gray-900 uppercase tracking-tighter">{{ $user->name }}</h1>
 
                     @if($user->bio)
