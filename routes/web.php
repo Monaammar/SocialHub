@@ -30,6 +30,7 @@ Route::get('/', function () {
 
 Route::middleware([
     'auth:sanctum',
+    // هنا الـ Middleware بيستخدم jetstream.auth_session. ده معناه إنه بيفتح Session وبيشيك على الـ Cookies. عشان كدة المتصفح بيفضل "فاكرك" طول ما إنتي فاتحة التابة.
     config('jetstream.auth_session'),
     'verified',
 ])->group(function () {
